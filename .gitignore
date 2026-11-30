@@ -1,0 +1,22 @@
+# Sistema operativo / editores
+.DS_Store
+desktop.ini
+Thumbs.db
+.vscode/
+.idea/
+
+# Entorno y secretos (nunca subir)
+.env
+.env.*
+*.p12
+*.key
+*.pem
+
+# Datos y respaldos locales
+*.db
+*.sqlite
+*.log
+*.zip
+uploads/
+node_modules/
+dist/
