@@ -1,15 +1,7 @@
-/**
- * APP.JS
- * Lógica principal de la aplicación Inventario Tracker
- */
-
-// Estado de la aplicación
 const App = {
     currentView: 'dashboard',
 
-    /**
-     * Inicializar aplicación
-     */
+
     init() {
         this.setupEventListeners();
         this.cargarEmpresas();
@@ -17,11 +9,8 @@ const App = {
         this.refresh();
     },
 
-    /**
-     * Configurar event listeners
-     */
+
     setupEventListeners() {
-        // Navegación
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -30,19 +19,16 @@ const App = {
             });
         });
 
-        // Selector de empresa
         document.getElementById('empresaSelect').addEventListener('change', (e) => {
             Storage.setEmpresaActiva(e.target.value);
             this.refresh();
             this.toast('Empresa cambiada', 'info');
         });
 
-        // Botón agregar empresa
         document.getElementById('btnAddEmpresa').addEventListener('click', () => {
             this.abrirModal('modalEmpresa');
         });
 
-        // Formulario nueva empresa
         document.getElementById('formEmpresa').addEventListener('submit', (e) => {
             e.preventDefault();
             const nombre = document.getElementById('nuevaEmpresaNombre').value;
@@ -61,19 +47,16 @@ const App = {
             }
         });
 
-        // Búsqueda
         document.getElementById('searchInput').addEventListener('input', (e) => {
             this.buscarProductos(e.target.value);
         });
 
-        // Tabs de importación
         document.querySelectorAll('.import-tab').forEach(tab => {
             tab.addEventListener('click', () => {
                 this.cambiarTabImport(tab.dataset.tab);
             });
         });
 
-        // Procesar texto WhatsApp
         document.getElementById('btnProcesarTexto').addEventListener('click', () => {
             this.procesarTextoWhatsApp();
         });
@@ -82,7 +65,6 @@ const App = {
             document.getElementById('textoImport').value = '';
         });
 
-        // Importar CSV
         const dropZone = document.getElementById('dropZone');
         const csvFile = document.getElementById('csvFile');
 
@@ -110,13 +92,11 @@ const App = {
             this.importarCSV();
         });
 
-        // Formulario manual
         document.getElementById('formManual').addEventListener('submit', (e) => {
             e.preventDefault();
             this.agregarProductoManual();
         });
 
-        // Historial
         document.getElementById('btnBuscarHistorial').addEventListener('click', () => {
             const codigo = document.getElementById('historialSearch').value;
             this.mostrarHistorialProducto(codigo);
@@ -128,7 +108,6 @@ const App = {
             }
         });
 
-        // Exportar
         document.getElementById('btnExportProductos').addEventListener('click', () => {
             this.descargarArchivo(Storage.exportarProductosCSV(), 'productos.csv', 'text/csv');
             this.toast('Productos exportados', 'success');
@@ -145,7 +124,6 @@ const App = {
             this.toast('Backup descargado', 'success');
         });
 
-        // Restaurar backup
         const backupFile = document.getElementById('backupFile');
         document.getElementById('btnRestoreBackup').addEventListener('click', () => {
             backupFile.click();
@@ -169,7 +147,6 @@ const App = {
             }
         });
 
-        // Cerrar modales
         document.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.modal').forEach(modal => {
@@ -178,7 +155,6 @@ const App = {
             });
         });
 
-        // Cerrar modal con ESC
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 document.querySelectorAll('.modal').forEach(modal => {
@@ -187,37 +163,29 @@ const App = {
             }
         });
 
-        // Filtros de productos
         document.getElementById('filterEstado').addEventListener('change', () => this.renderizarProductos());
         document.getElementById('filterFecha').addEventListener('change', () => this.renderizarProductos());
     },
 
-    /**
-     * Refrescar toda la interfaz
-     */
+
     refresh() {
         this.actualizarEstadisticas();
         this.renderizarDashboard();
         this.renderizarProductos();
     },
 
-    /**
-     * Cambiar vista activa
-     */
+
     cambiarVista(view) {
         this.currentView = view;
 
-        // Actualizar navegación
         document.querySelectorAll('.nav-item').forEach(item => {
             item.classList.toggle('active', item.dataset.view === view);
         });
 
-        // Mostrar vista
         document.querySelectorAll('.view').forEach(v => {
             v.classList.toggle('active', v.id === `view-${view}`);
         });
 
-        // Actualizar título
         const titulos = {
             dashboard: 'Dashboard',
             productos: 'Productos',
@@ -228,9 +196,7 @@ const App = {
         document.getElementById('viewTitle').textContent = titulos[view] || view;
     },
 
-    /**
-     * Cargar empresas en el selector
-     */
+
     cargarEmpresas() {
         const select = document.getElementById('empresaSelect');
         const empresas = Storage.getEmpresas();
@@ -241,38 +207,29 @@ const App = {
         ).join('');
     },
 
-    /**
-     * Actualizar fecha en header
-     */
+
     actualizarFecha() {
         const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         document.getElementById('fechaHoy').textContent =
             new Date().toLocaleDateString('es-EC', opciones);
     },
 
-    /**
-     * Actualizar estadísticas
-     */
+
     actualizarEstadisticas() {
         const stats = Storage.getEstadisticas();
 
-        // Sidebar
         document.getElementById('statDisponibles').textContent = stats.disponibles;
         document.getElementById('statAgotados').textContent = stats.agotados;
         document.getElementById('statPendientes').textContent = stats.pendientes;
 
-        // Dashboard
         document.getElementById('dashDisponibles').textContent = stats.disponibles;
         document.getElementById('dashAgotados').textContent = stats.agotados;
         document.getElementById('dashPendientes').textContent = stats.pendientes;
         document.getElementById('dashTotal').textContent = stats.total;
     },
 
-    /**
-     * Renderizar dashboard
-     */
+
     renderizarDashboard() {
-        // Alertas
         const alertas = Storage.getAlertas();
         const alertasContainer = document.getElementById('alertsList');
 
@@ -290,7 +247,6 @@ const App = {
             `).join('');
         }
 
-        // Últimos cambios
         const cambios = Storage.getUltimosCambios(8);
         const cambiosContainer = document.getElementById('recentChanges');
 
@@ -309,16 +265,13 @@ const App = {
         }
     },
 
-    /**
-     * Renderizar tabla de productos
-     */
+
     renderizarProductos() {
         const productos = Object.values(Storage.getProductos());
         const filtroEstado = document.getElementById('filterEstado').value;
         const filtroFecha = document.getElementById('filterFecha').value;
         const busqueda = document.getElementById('searchInput').value.toLowerCase();
 
-        // Filtrar
         let filtrados = productos.filter(p => {
             if (filtroEstado !== 'todos' && p.estadoActual !== filtroEstado) return false;
             if (busqueda && !p.codigo.toLowerCase().includes(busqueda) &&
@@ -342,7 +295,6 @@ const App = {
             return true;
         });
 
-        // Ordenar por última actualización
         filtrados.sort((a, b) => new Date(b.ultimaActualizacion) - new Date(a.ultimaActualizacion));
 
         const tbody = document.getElementById('productosTableBody');
@@ -373,16 +325,12 @@ const App = {
         }
     },
 
-    /**
-     * Buscar productos
-     */
+
     buscarProductos(query) {
         this.renderizarProductos();
     },
 
-    /**
-     * Mostrar historial de un producto
-     */
+
     mostrarHistorialProducto(codigo) {
         codigo = codigo.toUpperCase().trim();
 
@@ -391,12 +339,10 @@ const App = {
             return;
         }
 
-        // Cambiar a vista de historial si no está activa
         if (this.currentView !== 'historial') {
             this.cambiarVista('historial');
         }
 
-        // Actualizar input de búsqueda
         document.getElementById('historialSearch').value = codigo;
 
         const producto = Storage.getProducto(codigo);
@@ -412,7 +358,6 @@ const App = {
             return;
         }
 
-        // Renderizar historial
         const historialHTML = producto.historial.slice().reverse().map((h, i) => `
             <div class="timeline-item">
                 <div class="timeline-dot ${h.estadoNuevo.toLowerCase()}"></div>
@@ -449,9 +394,7 @@ const App = {
         `;
     },
 
-    /**
-     * Procesar texto de WhatsApp
-     */
+
     procesarTextoWhatsApp() {
         const texto = document.getElementById('textoImport').value.trim();
 
@@ -467,7 +410,6 @@ const App = {
             return;
         }
 
-        // Agregar productos
         productos.forEach(p => {
             Storage.actualizarProducto(p.codigo, p.estado, {
                 descripcion: p.descripcion,
@@ -477,15 +419,12 @@ const App = {
             });
         });
 
-        // Limpiar y refrescar
         document.getElementById('textoImport').value = '';
         this.refresh();
         this.toast(`${productos.length} productos procesados correctamente`, 'success');
     },
 
-    /**
-     * Cargar archivo CSV
-     */
+
     csvData: null,
 
     cargarCSV(file) {
@@ -535,9 +474,7 @@ const App = {
         this.toast(`${productos.length} productos importados desde CSV`, 'success');
     },
 
-    /**
-     * Agregar producto manualmente
-     */
+
     agregarProductoManual() {
         const codigo = document.getElementById('manualCodigo').value.trim();
         const estado = document.getElementById('manualEstado').value;
@@ -563,9 +500,7 @@ const App = {
         this.toast(`Producto ${codigo} agregado/actualizado`, 'success');
     },
 
-    /**
-     * Eliminar producto
-     */
+
     eliminarProducto(codigo) {
         if (confirm(`¿Eliminar el producto ${codigo}? Esta acción no se puede deshacer.`)) {
             Storage.eliminarProducto(codigo);
@@ -574,9 +509,7 @@ const App = {
         }
     },
 
-    /**
-     * Cambiar tab de importación
-     */
+
     cambiarTabImport(tab) {
         document.querySelectorAll('.import-tab').forEach(t => {
             t.classList.toggle('active', t.dataset.tab === tab);
@@ -586,23 +519,17 @@ const App = {
         });
     },
 
-    /**
-     * Abrir modal
-     */
+
     abrirModal(id) {
         document.getElementById(id).classList.add('active');
     },
 
-    /**
-     * Cerrar modal
-     */
+
     cerrarModal(id) {
         document.getElementById(id).classList.remove('active');
     },
 
-    /**
-     * Descargar archivo
-     */
+
     descargarArchivo(contenido, nombreArchivo, tipo) {
         const blob = new Blob([contenido], { type: tipo });
         const url = URL.createObjectURL(blob);
@@ -615,9 +542,7 @@ const App = {
         URL.revokeObjectURL(url);
     },
 
-    /**
-     * Formatear fecha
-     */
+
     formatearFecha(fecha) {
         const d = new Date(fecha);
         return d.toLocaleDateString('es-EC', {
@@ -627,9 +552,7 @@ const App = {
         });
     },
 
-    /**
-     * Mostrar toast notification
-     */
+
     toast(mensaje, tipo = 'info') {
         const container = document.getElementById('toastContainer');
         const iconos = {
@@ -648,7 +571,6 @@ const App = {
 
         container.appendChild(toast);
 
-        // Remover después de 4 segundos
         setTimeout(() => {
             toast.style.opacity = '0';
             toast.style.transform = 'translateX(100%)';
@@ -657,7 +579,6 @@ const App = {
     }
 };
 
-// Inicializar cuando el DOM esté listo
 document.addEventListener('DOMContentLoaded', () => {
     App.init();
 });

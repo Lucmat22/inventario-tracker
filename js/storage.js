@@ -1,15 +1,7 @@
-/**
- * STORAGE.JS
- * Manejo de localStorage para persistencia de datos
- */
-
 const Storage = {
-    // Clave principal para almacenar todos los datos
     STORAGE_KEY: 'inventario_tracker_data',
     
-    /**
-     * Obtener todos los datos
-     */
+
     getData() {
         const data = localStorage.getItem(this.STORAGE_KEY);
         if (!data) {
@@ -18,16 +10,12 @@ const Storage = {
         return JSON.parse(data);
     },
     
-    /**
-     * Guardar todos los datos
-     */
+
     setData(data) {
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
     },
     
-    /**
-     * Datos por defecto (primera ejecución)
-     */
+
     getDefaultData() {
         return {
             empresaActiva: 'tegnamax',
@@ -42,28 +30,19 @@ const Storage = {
         };
     },
     
-    // =======================
-    // EMPRESAS
-    // =======================
     
-    /**
-     * Obtener empresa activa
-     */
+
     getEmpresaActiva() {
         const data = this.getData();
         return data.empresas[data.empresaActiva];
     },
     
-    /**
-     * Obtener ID de empresa activa
-     */
+
     getEmpresaActivaId() {
         return this.getData().empresaActiva;
     },
     
-    /**
-     * Cambiar empresa activa
-     */
+
     setEmpresaActiva(empresaId) {
         const data = this.getData();
         if (data.empresas[empresaId]) {
@@ -74,17 +53,13 @@ const Storage = {
         return false;
     },
     
-    /**
-     * Obtener lista de empresas
-     */
+
     getEmpresas() {
         const data = this.getData();
         return Object.values(data.empresas);
     },
     
-    /**
-     * Crear nueva empresa
-     */
+
     crearEmpresa(id, nombre) {
         const data = this.getData();
         if (data.empresas[id]) {
@@ -102,9 +77,7 @@ const Storage = {
         return { success: true, message: 'Empresa creada correctamente' };
     },
     
-    /**
-     * Eliminar empresa
-     */
+
     eliminarEmpresa(empresaId) {
         const data = this.getData();
         
@@ -113,7 +86,6 @@ const Storage = {
         }
         
         if (data.empresaActiva === empresaId) {
-            // Cambiar a otra empresa
             const otrasEmpresas = Object.keys(data.empresas).filter(id => id !== empresaId);
             data.empresaActiva = otrasEmpresas[0];
         }
@@ -123,32 +95,20 @@ const Storage = {
         return { success: true, message: 'Empresa eliminada' };
     },
     
-    // =======================
-    // PRODUCTOS
-    // =======================
     
-    /**
-     * Obtener todos los productos de la empresa activa
-     */
+
     getProductos() {
         const empresa = this.getEmpresaActiva();
         return empresa.productos;
     },
     
-    /**
-     * Obtener producto por código
-     */
+
     getProducto(codigo) {
         const productos = this.getProductos();
         return productos[codigo.toUpperCase()] || null;
     },
     
-    /**
-     * Agregar o actualizar producto
-     * @param {string} codigo - Código del producto (ej: TEG00598)
-     * @param {string} estado - DISPONIBLE, AGOTADO, PENDIENTE
-     * @param {object} datos - { descripcion, precioMayor, precioFinal, comentario }
-     */
+
     actualizarProducto(codigo, estado, datos = {}) {
         codigo = codigo.toUpperCase();
         const data = this.getData();
@@ -157,11 +117,9 @@ const Storage = {
         const fechaHoy = new Date().toISOString().split('T')[0];
         
         if (productos[codigo]) {
-            // Producto existe - agregar al historial si cambió el estado
             const producto = productos[codigo];
             const estadoAnterior = producto.estadoActual;
             
-            // Solo agregar al historial si hay cambio de estado
             if (estadoAnterior !== estado) {
                 producto.historial.push({
                     fecha: fechaHoy,
@@ -173,7 +131,6 @@ const Storage = {
                 });
             }
             
-            // Actualizar datos
             producto.estadoActual = estado;
             producto.ultimaActualizacion = fechaHoy;
             
@@ -182,7 +139,6 @@ const Storage = {
             if (datos.precioFinal) producto.ultimoPrecioFinal = datos.precioFinal;
             
         } else {
-            // Producto nuevo
             productos[codigo] = {
                 codigo: codigo,
                 descripcion: datos.descripcion || '',
@@ -205,9 +161,7 @@ const Storage = {
         return productos[codigo];
     },
     
-    /**
-     * Eliminar producto
-     */
+
     eliminarProducto(codigo) {
         codigo = codigo.toUpperCase();
         const data = this.getData();
@@ -221,13 +175,8 @@ const Storage = {
         return false;
     },
     
-    // =======================
-    // ESTADÍSTICAS
-    // =======================
     
-    /**
-     * Obtener estadísticas de la empresa activa
-     */
+
     getEstadisticas() {
         const productos = Object.values(this.getProductos());
         
@@ -239,9 +188,7 @@ const Storage = {
         };
     },
     
-    /**
-     * Obtener últimos cambios
-     */
+
     getUltimosCambios(limite = 10) {
         const productos = Object.values(this.getProductos());
         let todosLosCambios = [];
@@ -256,15 +203,12 @@ const Storage = {
             });
         });
         
-        // Ordenar por fecha descendente
         todosLosCambios.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
         
         return todosLosCambios.slice(0, limite);
     },
     
-    /**
-     * Obtener alertas (productos agotados por mucho tiempo)
-     */
+
     getAlertas() {
         const productos = Object.values(this.getProductos());
         const hoy = new Date();
@@ -287,19 +231,13 @@ const Storage = {
             }
         });
         
-        // Ordenar por días agotado (más días primero)
         alertas.sort((a, b) => b.diasAgotado - a.diasAgotado);
         
         return alertas;
     },
     
-    // =======================
-    // EXPORTACIÓN
-    // =======================
     
-    /**
-     * Exportar productos a CSV
-     */
+
     exportarProductosCSV() {
         const productos = Object.values(this.getProductos());
         
@@ -313,9 +251,7 @@ const Storage = {
         return csv;
     },
     
-    /**
-     * Exportar historial completo a CSV
-     */
+
     exportarHistorialCSV() {
         const cambios = this.getUltimosCambios(9999);
         
@@ -329,21 +265,16 @@ const Storage = {
         return csv;
     },
     
-    /**
-     * Exportar backup completo (JSON)
-     */
+
     exportarBackup() {
         return JSON.stringify(this.getData(), null, 2);
     },
     
-    /**
-     * Restaurar desde backup
-     */
+
     restaurarBackup(jsonString) {
         try {
             const data = JSON.parse(jsonString);
             
-            // Validar estructura básica
             if (!data.empresas || !data.empresaActiva) {
                 return { success: false, message: 'Formato de backup inválido' };
             }
@@ -356,7 +287,6 @@ const Storage = {
     }
 };
 
-// Inicializar datos si no existen
 if (!localStorage.getItem(Storage.STORAGE_KEY)) {
     Storage.setData(Storage.getDefaultData());
 }

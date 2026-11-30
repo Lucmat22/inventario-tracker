@@ -9,14 +9,14 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar -->
+
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h1 class="logo">📦 Inventario</h1>
                 <span class="version">v1.0</span>
             </div>
             
-            <!-- Selector de Empresa -->
+
             <div class="company-selector">
                 <label>Empresa activa</label>
                 <select id="empresaSelect">
@@ -25,7 +25,7 @@
                 <button class="btn-icon" id="btnAddEmpresa" title="Agregar empresa">+</button>
             </div>
             
-            <!-- Navegación -->
+
             <nav class="nav-menu">
                 <a href="#" class="nav-item active" data-view="dashboard">
                     <span class="nav-icon">📊</span>
@@ -49,7 +49,7 @@
                 </a>
             </nav>
             
-            <!-- Estadísticas rápidas -->
+
             <div class="quick-stats">
                 <div class="stat-item disponible">
                     <span class="stat-value" id="statDisponibles">0</span>
@@ -66,9 +66,9 @@
             </div>
         </aside>
 
-        <!-- Contenido Principal -->
+
         <main class="main-content">
-            <!-- Header -->
+
             <header class="main-header">
                 <div class="header-left">
                     <h2 id="viewTitle">Dashboard</h2>
@@ -81,9 +81,9 @@
                 </div>
             </header>
 
-            <!-- Vista: Dashboard -->
+
             <section id="view-dashboard" class="view active">
-                <!-- Tarjetas de resumen -->
+
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-card-icon disponible">✅</div>
@@ -115,7 +115,7 @@
                     </div>
                 </div>
 
-                <!-- Alertas -->
+
                 <div class="alerts-section">
                     <h3>⚠️ Alertas</h3>
                     <div id="alertsList" class="alerts-list">
@@ -123,7 +123,7 @@
                     </div>
                 </div>
 
-                <!-- Últimos cambios -->
+
                 <div class="recent-section">
                     <h3>🕐 Últimos Cambios</h3>
                     <div id="recentChanges" class="recent-list">
@@ -132,7 +132,7 @@
                 </div>
             </section>
 
-            <!-- Vista: Productos -->
+
             <section id="view-productos" class="view">
                 <div class="view-toolbar">
                     <div class="filter-group">
@@ -166,13 +166,13 @@
                             </tr>
                         </thead>
                         <tbody id="productosTableBody">
-                            <!-- Se llena dinámicamente -->
+
                         </tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- Vista: Historial -->
+
             <section id="view-historial" class="view">
                 <div class="historial-container">
                     <div class="historial-search">
@@ -189,7 +189,7 @@
                 </div>
             </section>
 
-            <!-- Vista: Importar -->
+
             <section id="view-importar" class="view">
                 <div class="import-container">
                     <div class="import-tabs">
@@ -198,7 +198,7 @@
                         <button class="import-tab" data-tab="manual">✍️ Manual</button>
                     </div>
                     
-                    <!-- Tab: Texto WhatsApp -->
+
                     <div id="tab-texto" class="import-tab-content active">
                         <div class="import-instructions">
                             <h4>Instrucciones</h4>
@@ -224,7 +224,7 @@ TEG01746 - LAPTOP LENOVO $888.00"></textarea>
                         </div>
                     </div>
                     
-                    <!-- Tab: CSV -->
+
                     <div id="tab-csv" class="import-tab-content">
                         <div class="file-upload-area" id="dropZone">
                             <span class="upload-icon">📁</span>
@@ -236,7 +236,7 @@ TEG01746 - LAPTOP LENOVO $888.00"></textarea>
                         </div>
                     </div>
                     
-                    <!-- Tab: Manual -->
+
                     <div id="tab-manual" class="import-tab-content">
                         <form id="formManual" class="manual-form">
                             <div class="form-row">
@@ -280,7 +280,7 @@ TEG01746 - LAPTOP LENOVO $888.00"></textarea>
                 </div>
             </section>
 
-            <!-- Vista: Exportar -->
+
             <section id="view-exportar" class="view">
                 <div class="export-container">
                     <div class="export-option">
@@ -309,7 +309,7 @@ TEG01746 - LAPTOP LENOVO $888.00"></textarea>
         </main>
     </div>
 
-    <!-- Modal: Detalle de Producto -->
+
     <div id="modalProducto" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -317,12 +317,12 @@ TEG01746 - LAPTOP LENOVO $888.00"></textarea>
                 <button class="modal-close">&times;</button>
             </div>
             <div class="modal-body" id="modalProductoBody">
-                <!-- Contenido dinámico -->
+
             </div>
         </div>
     </div>
 
-    <!-- Modal: Nueva Empresa -->
+
     <div id="modalEmpresa" class="modal">
         <div class="modal-content modal-sm">
             <div class="modal-header">
@@ -348,10 +348,10 @@ TEG01746 - LAPTOP LENOVO $888.00"></textarea>
         </div>
     </div>
 
-    <!-- Toast Notifications -->
+
     <div id="toastContainer" class="toast-container"></div>
 
-    <!-- Scripts -->
+
     <script src="js/storage.js"></script>
     <script src="js/parser.js"></script>
     <script src="js/app.js"></script>

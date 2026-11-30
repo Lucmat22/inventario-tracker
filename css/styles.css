@@ -1,15 +1,10 @@
-/* =====================================================
-   INVENTARIO TRACKER - ESTILOS PRINCIPALES
-   Sistema de Historial de Estados de Productos
-   ===================================================== */
-
 :root {
-    /* Colores principales */
+
     --primary: #2563eb;
     --primary-dark: #1d4ed8;
     --primary-light: #60a5fa;
     
-    /* Estados */
+
     --success: #10b981;
     --success-dark: #059669;
     --danger: #ef4444;
@@ -17,38 +12,38 @@
     --warning: #f59e0b;
     --warning-dark: #d97706;
     
-    /* Fondos */
+
     --bg-primary: #0f172a;
     --bg-secondary: #1e293b;
     --bg-tertiary: #334155;
     --bg-card: rgba(30, 41, 59, 0.8);
     
-    /* Textos */
+
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
     
-    /* Bordes */
+
     --border-color: #334155;
     --border-light: rgba(255, 255, 255, 0.1);
     
-    /* Sombras */
+
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
     
-    /* Espaciado */
+
     --sidebar-width: 260px;
     --header-height: 70px;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 16px;
     
-    /* Transiciones */
+
     --transition: all 0.3s ease;
 }
 
-/* Reset y Base */
+
 * {
     margin: 0;
     padding: 0;
@@ -63,18 +58,14 @@ body {
     line-height: 1.6;
 }
 
-/* =====================================================
-   LAYOUT PRINCIPAL
-   ===================================================== */
+
 
 .app-container {
     display: flex;
     min-height: 100vh;
 }
 
-/* =====================================================
-   SIDEBAR
-   ===================================================== */
+
 
 .sidebar {
     width: var(--sidebar-width);
@@ -110,7 +101,7 @@ body {
     border-radius: var(--radius-sm);
 }
 
-/* Selector de Empresa */
+
 .company-selector {
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--border-color);
@@ -156,7 +147,7 @@ body {
     background: var(--primary-dark);
 }
 
-/* Navegación */
+
 .nav-menu {
     padding: 1rem 0;
     flex: 1;
@@ -189,7 +180,7 @@ body {
     font-size: 1.1rem;
 }
 
-/* Estadísticas rápidas */
+
 .quick-stats {
     padding: 1rem 1.5rem;
     border-top: 1px solid var(--border-color);
@@ -226,9 +217,7 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* =====================================================
-   CONTENIDO PRINCIPAL
-   ===================================================== */
+
 
 .main-content {
     flex: 1;
@@ -238,7 +227,7 @@ body {
     flex-direction: column;
 }
 
-/* Header */
+
 .main-header {
     height: var(--header-height);
     padding: 0 2rem;
@@ -283,9 +272,7 @@ body {
     color: var(--text-muted);
 }
 
-/* =====================================================
-   VISTAS
-   ===================================================== */
+
 
 .view {
     display: none;
@@ -297,9 +284,7 @@ body {
     display: block;
 }
 
-/* =====================================================
-   DASHBOARD
-   ===================================================== */
+
 
 .stats-grid {
     display: grid;
@@ -353,7 +338,7 @@ body {
     margin-top: 0.25rem;
 }
 
-/* Secciones */
+
 .alerts-section,
 .recent-section {
     background: var(--bg-card);
@@ -428,9 +413,7 @@ body {
     color: var(--text-muted);
 }
 
-/* =====================================================
-   PRODUCTOS
-   ===================================================== */
+
 
 .view-toolbar {
     display: flex;
@@ -455,7 +438,7 @@ body {
     font-size: 0.875rem;
 }
 
-/* Botones */
+
 .btn {
     padding: 0.625rem 1.25rem;
     font-size: 0.9rem;
@@ -497,7 +480,7 @@ body {
     background: var(--danger-dark);
 }
 
-/* Tabla de productos */
+
 .products-table-container {
     background: var(--bg-card);
     border: 1px solid var(--border-light);
@@ -559,9 +542,7 @@ body {
     font-size: 0.8rem;
 }
 
-/* =====================================================
-   HISTORIAL
-   ===================================================== */
+
 
 .historial-container {
     max-width: 900px;
@@ -609,7 +590,7 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Timeline */
+
 .product-header {
     display: flex;
     justify-content: space-between;
@@ -705,9 +686,7 @@ body {
     color: var(--text-muted);
 }
 
-/* =====================================================
-   IMPORTAR
-   ===================================================== */
+
 
 .import-container {
     max-width: 800px;
@@ -797,7 +776,7 @@ body {
     margin-top: 1.5rem;
 }
 
-/* Upload área */
+
 .file-upload-area {
     border: 2px dashed var(--border-color);
     border-radius: var(--radius-md);
@@ -823,7 +802,7 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Formulario manual */
+
 .manual-form {
     max-width: 500px;
 }
@@ -862,9 +841,7 @@ body {
     border-color: var(--primary);
 }
 
-/* =====================================================
-   EXPORTAR
-   ===================================================== */
+
 
 .export-container {
     display: grid;
@@ -892,9 +869,7 @@ body {
     margin-bottom: 1.5rem;
 }
 
-/* =====================================================
-   MODALES
-   ===================================================== */
+
 
 .modal {
     display: none;
@@ -977,9 +952,7 @@ body {
     margin-top: 1.5rem;
 }
 
-/* =====================================================
-   TOAST NOTIFICATIONS
-   ===================================================== */
+
 
 .toast-container {
     position: fixed;
@@ -1029,9 +1002,7 @@ body {
     font-size: 0.9rem;
 }
 
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
+
 
 @media (max-width: 1024px) {
     .sidebar {
